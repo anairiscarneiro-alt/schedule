@@ -1,0 +1,222 @@
+/* ==========================================================================
+   MERIDIAN — Agendamento de aulas (perfis de professores)
+   Mesma base de marca do site principal (cor única de marca, Inter + Fraunces).
+   ========================================================================== */
+
+:root {
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-ink: #10131A;
+  --color-ink-soft: #4A5160;
+  --color-muted: #868D99;
+  --color-line: #E7E9ED;
+
+  --color-accent: #2451FF;
+  --color-accent-dark: #1638C4;
+  --color-accent-soft: #EEF2FF;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  --container-w: 1120px;
+  --container-w-narrow: 720px;
+  --radius-md: 18px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.container--narrow { max-width: var(--container-w-narrow); }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.header {
+  border-bottom: 1px solid var(--color-line);
+  background: rgba(250, 250, 250, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.header__inner { display: flex; align-items: center; height: 72px; }
+
+.logo { display: inline-flex; align-items: center; gap: 9px; color: var(--color-ink); }
+.logo__mark { color: var(--color-accent); }
+.logo__text { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+
+/* ==========================================================================
+   Cabeçalho da página
+   ========================================================================== */
+
+.section { padding-block: clamp(56px, 9vw, 96px); }
+
+.page-head { text-align: center; margin-bottom: clamp(40px, 6vw, 64px); }
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+.page-head__title {
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  margin-bottom: 14px;
+}
+
+.page-head__subtitle {
+  font-size: clamp(15.5px, 1.3vw, 17px);
+  color: var(--color-ink-soft);
+  max-width: 48ch;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Grade de professores
+   ========================================================================== */
+
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.teacher-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 36px 28px;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.teacher-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(16, 19, 26, 0.08);
+}
+
+.teacher-card__photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid var(--color-accent-soft);
+  margin-bottom: 18px;
+}
+
+.teacher-card__name {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.teacher-card__language {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  margin-bottom: 18px;
+}
+
+.teacher-card__language svg { color: var(--color-accent); }
+
+/* Níveis CEFR */
+.teacher-card__levels {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 26px;
+}
+
+.level-pill {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+
+.level-pill--active {
+  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Botão
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14.5px;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.btn--primary { background: var(--color-ink); color: #fff; }
+
+.btn--primary:hover {
+  background: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(36, 81, 255, 0.25);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer { padding-block: 28px; border-top: 1px solid var(--color-line); }
+.footer__inner { text-align: center; }
+.footer__inner p { font-size: 13px; color: var(--color-muted); }
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .teachers-grid { grid-template-columns: 1fr; }
+}

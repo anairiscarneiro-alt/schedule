@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agende sua aula — Meridian</title>
+  <meta name="description" content="Escolha seu professor e agende sua aula na Meridian Escola de Idiomas.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="agenda-professores.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Meridian">
+        <svg class="logo__mark" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="14" cy="14" rx="4.5" ry="11" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="3" y1="14" x2="25" y2="14" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span class="logo__text">meridian</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container container--narrow">
+
+        <div class="page-head">
+          <p class="eyebrow">Agendamento</p>
+          <h1 class="page-head__title">Escolha seu professor e agende sua aula</h1>
+          <p class="page-head__subtitle">Selecione o idioma e o nível que você procura, e marque um horário direto na agenda do professor.</p>
+        </div>
+
+        <!-- ==========================================================================
+             GRADE DE PROFESSORES
+             Cada professor é um <article class="teacher-card">. Pra adicionar um novo,
+             basta copiar o bloco inteiro e trocar foto, nome, idioma, níveis e link.
+             ========================================================================== -->
+        <div class="teachers-grid">
+
+          <!-- ---------- Professor: Ana Iris Carneiro ---------- -->
+          <article class="teacher-card">
+
+            <img
+              class="teacher-card__photo"
+              src="ana-iris-carneiro.jpg"
+              alt="Foto de Ana Iris Carneiro"
+              width="140"
+              height="140"
+            >
+
+            <h2 class="teacher-card__name">Ana Iris Carneiro</h2>
+
+            <div class="teacher-card__language">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+                <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <span>Inglês</span>
+            </div>
+
+            <!-- Níveis CEFR — os ativos (ensinados por este professor) ficam
+                 destacados; os demais aparecem esmaecidos, indicando a escala completa. -->
+            <div class="teacher-card__levels">
+              <span class="level-pill level-pill--active">A1</span>
+              <span class="level-pill level-pill--active">A2</span>
+              <span class="level-pill level-pill--active">B1</span>
+              <span class="level-pill level-pill--active">B2</span>
+              <span class="level-pill">C1</span>
+              <span class="level-pill">C2</span>
+            </div>
+
+            <a href="https://calendly.com/anairiscarneiro" target="_blank" rel="noopener" class="btn btn--primary">
+              Agendar Aula
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Novos professores entram aqui, seguindo a mesma estrutura -->
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER MÍNIMO ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Meridian Escola de Idiomas. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="agenda-professores.js"></script>
+</body>
+</html>
